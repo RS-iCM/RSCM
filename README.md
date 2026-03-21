@@ -1,95 +1,233 @@
 # RSCM: Remote Sensing-integrated Crop Model
 
-**Authors**: Chi Tim Ng at Hang Seng University of Hong Kong and Jonghan Ko at Chonnam National University
-**Collaborator**: Jong-oh Ban at Hallym Polytechnic University
-**Repository**: https://github.com/RS-iCM/RSCM
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/RS-iCM/RSCM/main)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+
+**Authors**: Chi Tim Ng¹, Jonghan Ko²*, Seungtaek Jeong², Jong-oh Ban³
+
+¹ Hang Seng University of Hong Kong  
+² Chonnam National University (*Corresponding author: jonghan.ko@jnu.ac.kr)  
+³ Hallym Polytechnic University
+
+**Repository**: https://github.com/RS-iCM/RSCM  
+**Spatial Extension**: https://github.com/RS-iCM/RSCM_Spatial  
+**Dataset**: https://huggingface.co/datasets/jonghanko/RSCM_Spatial
 
 ---
 
 ## Overview
 
-RSCM is a modular, Python-based simulation framework that integrates remote sensing data with crop modeling processes. Designed for agricultural monitoring, RSCM enables dynamic simulation of crop growth, biophysical parameters (e.g., LAI, AGDM), and yield prediction under diverse environmental and management conditions. This framework facilitates the incorporation of machine learning algorithms to enhance parameter calibration and improve forecasting accuracy.
+RSCM is an open-source, process-based crop simulation framework that integrates satellite-derived vegetation indices directly into parameter estimation via Bayesian optimization. Designed for agricultural monitoring and yield estimation, RSCM enables dynamic simulation of crop growth, biophysical parameters (e.g., LAI, AGDM), and yield prediction under diverse environmental and management conditions.
+
+### Key Innovations
+
+- **Bayesian Log-Log Assimilation**: Novel statistical framework for integrating remote sensing observations with crop model simulations
+- **Lightweight Design**: Minimal input requirements compared to complex process-based models (DSSAT, APSIM, AquaCrop)
+- **Multi-Crop Support**: Validated for rice, wheat, and maize across multiple growing seasons
+- **Reproducible Science**: Full computational reproducibility via Binder
 
 ---
 
 ## Features
 
-- Integration of leaf area index or remote sensing-derived vegetation indices with crop growth simulations
-- Support for GDD-based phenological development tracking
-- Yield estimation via partitioning functions
-- Parameter optimization with the Powell method
+- Integration of remote sensing-derived vegetation indices (LAI, NDVI, EVI) with crop growth simulations
+- GDD-based phenological development tracking
+- Yield estimation via biomass partitioning functions
+- Parameter optimization using Powell's conjugate direction method
+- Bayesian framework with regularization capabilities for improved generalizability
 - Modular design for adaptation to various crops and regions
+
+---
+
+## Quick Start
+
+### Option 1: Run in Browser (No Installation)
+
+Click the Binder badge above or use these direct links:
+
+- [Rice Simulation](https://mybinder.org/v2/gh/RS-iCM/RSCM/main?labpath=RUN_Python_Rice_v1.ipynb)
+- [Wheat Simulation](https://mybinder.org/v2/gh/RS-iCM/RSCM/main?labpath=RUN_Python_Wheat_v1.ipynb)
+- [Maize Simulation](https://mybinder.org/v2/gh/RS-iCM/RSCM/main?labpath=RUN_Python_Maize_v1.ipynb)
+
+### Option 2: Local Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/RS-iCM/RSCM.git
+cd RSCM
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Compile the C simulation engine
+cd CodeC
+gcc -shared -o RSCM_lib.so -fPIC RSCM_v1.c -lm -O2
+cd ..
+
+# Run a notebook
+jupyter notebook RUN_Python_Rice_v1.ipynb
+```
+
+For detailed installation instructions, see [INSTALLATION.md](INSTALLATION.md).
 
 ---
 
 ## Requirements
 
-- Python ≥ 3.8  
-- numpy >= 1.22
-- pandas >= 1.5
-- matplotlib >= 3.5
-- scikit-learn >= 1.1
-- scipy >= 1.8
+### System Requirements
 
-Install dependencies using:
+| Component | Requirement |
+|-----------|-------------|
+| Python | ≥ 3.8 |
+| C Compiler | GCC ≥ 7.5 |
+| OS | Linux, macOS, Windows |
+
+### Python Dependencies
+
+- numpy
+- pandas
+- matplotlib
+- scikit-learn
+- scipy
+
+Install all dependencies:
 
 ```bash
 pip install -r requirements.txt
-
-```markdown
-# RSCM: Remote Sensing-integrated Crop Model Software Framework
-
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/RS-iCM/RSCM/main)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
-RSCM is an open-source, modular simulation framework designed to integrate satellite-derived vegetation indices (VIs) directly into process-based crop models via Bayesian Log-Log assimilation.
-
-
-## Key Features
-- [cite_start]**Bayesian Assimilation**: Automates parameter estimation ($L_0, a, b, c, rGDD$) using satellite time-series[cite: 143, 221].
-- [cite_start]**Hybrid Architecture**: Combines Python's data flexibility with a high-performance C simulation core[cite: 150].
-- [cite_start]**Multi-Crop Support**: Pre-configured parameters for Rice, Wheat, and Maize[cite: 182, 234].
-- [cite_start]**Scalability**: Capable of processing regional-scale yield maps (millions of pixels) using shared-memory parallelization[cite: 780, 1198].
-
-## System Requirements
-- **OS**: Linux (Ubuntu 20.04+), macOS, or Windows (10/11).
-- **Python**: ≥ 3.8
-- [cite_start]**Compiler**: GCC ≥ 7.5 (Linux/macOS) or MinGW-w64 (Windows) for the C-engine[cite: 1194].
-
-## Installation
-1. **Clone the repository**:
-   ```bash
-   git clone [https://github.com/RS-iCM/RSCM.git](https://github.com/RS-iCM/RSCM.git)
-   cd RSCM
-2. Install Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-
-3. Compile the C-Engine: Use the following command to compile the shared library for the simulation core:
-   ```bash
-   gcc -shared -o RSCM_v1.so -fPIC RSCM_v1.c powell_min.c -lm
 ```
 
-## Quick Start
-To run a sample simulation for rice using 2021 field data:
-
-1. Open the interactive notebook: RUN_Python_Rice_v1.ipynb.
-
-2. Execute the cells to load the Bayesian priors, ingest MODIS-derived VIs, and generate the growth trajectory plots.
-
+---
 
 ## Repository Structure
 
-- /Data: Sample meteorological and VI datasets (Rice, Wheat, Maize).
+```
+RSCM/
+├── CodeC/                      # C simulation engine
+│   ├── RSCM_v1.c              # Main simulation code
+│   └── powell_min.c           # Powell optimization algorithm
+├── Data/                       # Input data files
+│   ├── *.OBS                  # Observed LAI data
+│   └── *.wxd                  # Weather data
+├── Output/                     # Simulation outputs
+├── binder/                     # Binder configuration
+│   ├── environment.yml
+│   ├── apt.txt
+│   └── postBuild
+├── RSCM_v1.py                 # Python interface
+├── RUN_Python_Rice_v1.ipynb   # Rice simulation notebook
+├── RUN_Python_Wheat_v1.ipynb  # Wheat simulation notebook
+├── RUN_Python_Maize_v1.ipynb  # Maize simulation notebook
+├── requirements.txt
+├── INSTALLATION.md
+├── REPRODUCE_RESULTS.md
+└── README.md
+```
 
+---
 
-- /Source: C source code for the simulation engine and Powell optimization.
+## Usage Example
 
+```python
+import ctypes
+import numpy as np
 
-- /Notebooks: Jupyter Notebook tutorials for plot-level and regional applications.
+# Load the compiled C library
+lib = ctypes.CDLL('./CodeC/RSCM_lib.so')
+
+# Define input parameters
+weather_file = "Data/Gwangju_2021.wxd"
+lai_obs_file = "Data/LAI_Rice_2021.OBS"
+
+# Run simulation (see notebooks for complete examples)
+# ...
+```
+
+For complete usage examples, see the Jupyter notebooks.
+
+---
+
+## Reproducing Results
+
+To reproduce the results from the manuscript:
+
+```bash
+# Verify installation
+python scripts/verify_installation.py
+
+# Run simulations and compare with expected values
+python scripts/verify_results.py
+```
+
+See [REPRODUCE_RESULTS.md](REPRODUCE_RESULTS.md) for detailed instructions.
+
+---
+
+## Validation
+
+RSCM has been validated against field measurements for:
+
+| Crop | Location | Years | Performance |
+|------|----------|-------|-------------|
+| Rice | Gwangju, South Korea | 2021-2022 | ME: 0.86-0.98 |
+| Wheat | Iksan, South Korea | 2020-2021 | ME: 0.67-0.97 |
+| Maize | Suwon, South Korea | 2018-2021 | ME: 0.88-0.99 |
+
+---
 
 ## Citation
-If you use this software in your research, please cite: Ng, C. T., Ko, J., Jeong, S., & Ban, J. (2026). RSCM: A Bayesian Remote Sensing-integrated Crop Model Software Framework for Yield Forecasting. SoftwareX.
+
+If you use RSCM in your research, please cite:
+
+```bibtex
+@article{ng2026rscm,
+  title={RSCM: A Bayesian Remote Sensing-integrated Crop Model Software Framework for Yield Estimation},
+  author={Ng, Chi Tim and Ko, Jonghan and Jeong, Seungtaek and Ban, Jong-oh},
+  journal={SoftwareX},
+  year={2026},
+  publisher={Elsevier}
+}
+```
+
+---
+
+## Related Projects
+
+- **RSCM_Spatial**: Regional-scale application of RSCM for spatial yield mapping  
+  Repository: https://github.com/RS-iCM/RSCM_Spatial  
+  Dataset: https://huggingface.co/datasets/jonghanko/RSCM_Spatial
+
+---
 
 ## License
-This project is licensed under the MIT License - see the LICENSE file for details
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request or open an Issue.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## Support
+
+- **Issues**: https://github.com/RS-iCM/RSCM/issues
+- **Email**: jonghan.ko@jnu.ac.kr
+
+---
+
+## Acknowledgments
+
+This work was supported by [funding information if applicable].
+
+---
+
+*Last updated: March 2026*
