@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "RSCM: Remote Sensing-integrated Crop Model"
+version: 1.0.0
+date-released: 2026-02-01
+url: "https://github.com/RS-iCM/RSCM"
+repository-code: "https://github.com/RS-iCM/RSCM"
+license: MIT
+type: software
+authors:
+  - family-names: "Ng"
+    given-names: "Chi Tim"
+    affiliation: "Hang Seng University of Hong Kong"
+    email: "timothyng@hsu.edu.hk"
+  - family-names: "Ko"
+    given-names: "Jonghan"
+    affiliation: "Chonnam National University"
+    email: "jonghan.ko@jnu.ac.kr"
+  - family-names: "Ban"
+    given-names: "Jong-oh"
+    affiliation: "Hallym Polytechnic University"
+    email: "banjo@hsc.ac.kr"
+keywords:
+  - crop modeling
+  - remote sensing
+  - Bayesian optimization
+  - vegetation indices
+  - yield forecasting
+  - LAI estimation
+  - precision agriculture
+  - Python
+  - C programming
+abstract: >-
+  RSCM is an open-source, process-based crop simulation framework 
+  that integrates satellite-derived vegetation indices directly into 
+  parameter estimation via Bayesian Log-Log assimilation. This approach 
+  automates estimation of leaf area index, aboveground dry matter, and 
+  grain yield without extensive ground-based calibration. The system 
+  couples a Python data interface with a high-performance C simulation 
+  engine, enabling efficient regional-scale processing. Validation using 
+  independent datasets for rice, wheat, and maize demonstrated robust 
+  performance with Model Efficiency up to 0.99.
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Ng"
+      given-names: "Chi Tim"
+    - family-names: "Ko"
+      given-names: "Jonghan"
+    - family-names: "Ban"
+      given-names: "Jong-oh"
+  title: "RSCM: A Bayesian Remote Sensing-integrated Crop Model Software Framework for Yield Forecasting"
+  journal: "SoftwareX"
+  year: 2026
