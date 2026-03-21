@@ -3,8 +3,9 @@
 # RSCM: Remote Sensing-integrated Crop Model
 # Binder postBuild Script
 # ==============================================================================
-# This script runs after the environment is created
-# It compiles the C simulation engine
+# IMPORTANT: Compile ONLY RSCM_v1.c (not both files!)
+# RSCM_v1.c already #includes powell_min.c internally.
+# Compiling both causes "multiple definition" linker errors.
 # ==============================================================================
 
 set -e
@@ -13,17 +14,19 @@ echo "=============================================="
 echo "RSCM Binder Setup"
 echo "=============================================="
 
-# Navigate to C code directory and compile
-echo "Compiling C simulation engine..."
 cd CodeC
 
-# Compile shared library
-gcc -shared -o RSCM_lib.so -fPIC RSCM_v1.c Powell_min.c -lm -O2
+echo "Compiling RSCM C simulation engine..."
+
+# CORRECT: Compile only RSCM_v1.c (it #includes powell_min.c)
+gcc -shared -o RSCM_lib.so -fPIC RSCM_v1.c -lm -O2
 
 if [ -f "RSCM_lib.so" ]; then
     echo "✓ C library compiled successfully: RSCM_lib.so"
+    ls -la RSCM_lib.so
 else
-    echo "✗ Warning: C compilation may have failed"
+    echo "✗ Compilation failed"
+    exit 1
 fi
 
 cd ..
